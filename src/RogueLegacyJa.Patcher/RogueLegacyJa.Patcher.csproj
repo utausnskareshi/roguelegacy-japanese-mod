@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    日本語化パッチツール（利用者が起動する画面）。
+    起動するとインストールを自動で検出し、状態に応じて「日本語化する」「元に戻す」ボタンを表示する。
+    処理の本体は RogueLegacyJa.Core にあり、このプロジェクトは画面だけを受け持つ。
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>RogueLegacyJa</AssemblyName>
+    <RootNamespace>RogueLegacyJa.Patcher</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <!-- 見出し画像の合成で大きな画像を扱うため、64 ビット OS では 64 ビットで動かす -->
+    <Prefer32Bit>false</Prefer32Bit>
+    <!-- asInvoker を明示してファイル仮想化を無効にする（Program Files へ書き込めない場合は管理者として再起動する） -->
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <AssemblyTitle>Rogue Legacy 日本語化パッチ</AssemblyTitle>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <Reference Include="System.Windows.Forms" />
+    <Reference Include="System.Drawing" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RogueLegacyJa.Core\RogueLegacyJa.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 引数の解析など、画面を使わない部分を単体テストから確かめる -->
+    <InternalsVisibleTo Include="RogueLegacyJa.Tests" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    ゲーム本体のプロセス内で読み込まれる補助 DLL。
+    ゲーム (.NET Framework 4.0 / x86) から呼ばれるため net40 を対象にし、
+    ゲームのアセンブリ (FNA / DS2DEngine 等) は一切参照しない。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net40</TargetFramework>
+    <AssemblyName>RogueLegacyJa.Runtime</AssemblyName>
+    <RootNamespace>RogueLegacyJa.Runtime</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 単体テストから内部メソッドを検証できるようにする -->
+    <InternalsVisibleTo Include="RogueLegacyJa.Tests" />
+  </ItemGroup>
+
+</Project>

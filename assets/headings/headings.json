@@ -1,0 +1,192 @@
+// 日本語の見出し画像の定義（RogueLegacyJa.AssetBuilder の headings コマンドで PNG を生成する）
+//
+// ・sprite: 置き換える中国語版のスプライト名、sheet: そのスプライトシート名
+// ・width / height: 画像の大きさ。元の枠に収まればその場に、収まらなければ空き領域へ移して配置される
+// ・plate: 木札の背景を持つ見出し。PNG は文字だけの層で、背景は利用者の PC 上で各言語版から復元して重ねる
+//          （このときの width / height は reference の大きさと同じにする）
+// ・色は #RRGGBB または #AARRGGBB（先頭 2 桁が不透明度）
+{
+  "styles": {
+    // オプション画面などの小さな見出し（金色）
+    "label-gold": {
+      "font": "NotoSerifJP-Black.otf",
+      "fill": [ "#FFF6CC", "#F4C84A", "#C07A12" ],
+      "outline": "#2B1705",
+      "outlineWidth": 2.5,
+      "shadow": { "color": "#C0000000", "dx": 1, "dy": 2, "blur": 1 },
+      "tracking": -0.02
+    },
+    // プロフィールの枠番号（銀色）
+    "label-silver": {
+      "font": "NotoSerifJP-Black.otf",
+      "fill": [ "#FFFFFF", "#DCDCDC", "#9C9C9C" ],
+      "outline": "#151515",
+      "outlineWidth": 2,
+      "shadow": { "color": "#B0000000", "dx": 1, "dy": 2, "blur": 1 },
+      "tracking": -0.02
+    },
+    // 鍛冶屋の「新着」マーク
+    "label-new": {
+      "font": "NotoSansJP-Black.otf",
+      "fill": [ "#FFF0A8", "#FFA41E" ],
+      "outline": "#3A1400",
+      "outlineWidth": 2
+    },
+    // 会心の一撃（赤、斜体）
+    "critical": {
+      "font": "NotoSerifJP-Black.otf",
+      "fill": [ "#FF9A80", "#F02020", "#A80000" ],
+      "outline": "#2A0000",
+      "outlineWidth": 3,
+      "shadow": { "color": "#A0000000", "dx": 1, "dy": 2, "blur": 1.5 },
+      "skew": -0.2
+    },
+    // 木札の上の文字（クリーム色）
+    "plate": {
+      "font": "NotoSerifJP-Bold.otf",
+      "fill": [ "#FFF9E8", "#EEDDB8", "#C2A878" ],
+      "outline": "#1A0F08",
+      "outlineWidth": 1.5,
+      "shadow": { "color": "#E0000000", "dx": 2, "dy": 2, "blur": 1.2 },
+      "tracking": 0.02
+    },
+    // アイテム入手などの大見出し（色違い）
+    "banner-gold": {
+      "font": "NotoSerifJP-Black.otf",
+      "fill": [ "#FFF8D2", "#FFC94A", "#D5801A" ],
+      "outline": "#3A1E05",
+      "outlineWidth": 5,
+      "glow": { "color": "#FFB52E", "width": 3, "blur": 6, "passes": 2 },
+      "arch": 10,
+      "tracking": -0.03
+    },
+    "banner-blue": {
+      "font": "NotoSerifJP-Black.otf",
+      "fill": [ "#EEFCFF", "#86DCFF", "#2C8FE0" ],
+      "outline": "#0A1A3A",
+      "outlineWidth": 5,
+      "glow": { "color": "#3FA9FF", "width": 3, "blur": 6, "passes": 2 },
+      "arch": 10,
+      "tracking": -0.03
+    },
+    "banner-violet": {
+      "font": "NotoSerifJP-Black.otf",
+      "fill": [ "#F2ECFF", "#A8BEFF", "#7A4DE0" ],
+      "outline": "#150A35",
+      "outlineWidth": 5,
+      "glow": { "color": "#7C8CFF", "width": 3, "blur": 6, "passes": 2 },
+      "arch": 10,
+      "tracking": -0.03
+    },
+    "banner-purple": {
+      "font": "NotoSerifJP-Black.otf",
+      "fill": [ "#FAEEFF", "#D696FF", "#8A3CC8" ],
+      "outline": "#24092F",
+      "outlineWidth": 5,
+      "glow": { "color": "#B65CFF", "width": 3, "blur": 6, "passes": 2 },
+      "arch": 10,
+      "tracking": -0.03
+    },
+    "banner-teal": {
+      "font": "NotoSerifJP-Black.otf",
+      "fill": [ "#E8FFF7", "#74E8C4", "#1E9C7A" ],
+      "outline": "#062A22",
+      "outlineWidth": 5,
+      "glow": { "color": "#2FE0B0", "width": 3, "blur": 6, "passes": 2 },
+      "arch": 10,
+      "tracking": -0.03
+    },
+    "banner-red": {
+      "font": "NotoSerifJP-Black.otf",
+      "fill": [ "#FFF2C4", "#FF9A3C", "#D83A1A" ],
+      "outline": "#3A0A05",
+      "outlineWidth": 5,
+      "glow": { "color": "#FF5A2A", "width": 3, "blur": 6, "passes": 2 },
+      "arch": 10,
+      "tracking": -0.03
+    },
+    "banner-tan": {
+      "font": "NotoSerifJP-Black.otf",
+      "fill": [ "#FFFAF0", "#ECD7AE", "#B08A55" ],
+      "outline": "#2E1E0C",
+      "outlineWidth": 5,
+      "glow": { "color": "#FFD9A0", "width": 3, "blur": 6, "passes": 2 },
+      "arch": 10,
+      "tracking": -0.03
+    }
+  },
+
+  "headings": [
+    // ---- 小さな見出し ----
+    { "sprite": "ProfileSlot1Text_Sprite_ZH", "sheet": "languageSpritesheet", "file": "ProfileSlot1Text.png", "style": "label-silver", "width": 112, "height": 34, "lines": [ { "text": "スロット1", "size": 24 } ] },
+    { "sprite": "ProfileSlot2Text_Sprite_ZH", "sheet": "languageSpritesheet", "file": "ProfileSlot2Text.png", "style": "label-silver", "width": 112, "height": 34, "lines": [ { "text": "スロット2", "size": 24 } ] },
+    { "sprite": "ProfileSlot3Text_Sprite_ZH", "sheet": "languageSpritesheet", "file": "ProfileSlot3Text.png", "style": "label-silver", "width": 112, "height": 34, "lines": [ { "text": "スロット3", "size": 24 } ] },
+    { "sprite": "BlacksmithUI_Title_Sprite_ZH", "sheet": "languageSpritesheet", "file": "BlacksmithUI_Title.png", "style": "label-gold", "width": 104, "height": 40, "lines": [ { "text": "鍛冶屋", "size": 28 } ] },
+    { "sprite": "EnchantressUI_Title_Sprite_ZH", "sheet": "languageSpritesheet", "file": "EnchantressUI_Title.png", "style": "label-gold", "width": 74, "height": 40, "lines": [ { "text": "魔女", "size": 28 } ] },
+    { "sprite": "OptionsScreenTitle_Sprite_ZH", "sheet": "languageSpritesheet", "file": "OptionsScreenTitle.png", "style": "label-gold", "width": 144, "height": 40, "lines": [ { "text": "オプション", "size": 28 } ] },
+    { "sprite": "OptionsScreenChangeControls_Sprite_ZH", "sheet": "languageSpritesheet", "file": "OptionsScreenChangeControls.png", "style": "label-gold", "width": 146, "height": 38, "lines": [ { "text": "操作設定", "size": 28 } ] },
+    { "sprite": "BlacksmithUI_NewIcon_Sprite_ZH", "sheet": "language2Spritesheet", "file": "BlacksmithUI_NewIcon.png", "style": "label-new", "width": 46, "height": 22, "padding": 1, "lines": [ { "text": "NEW", "size": 15 } ] },
+    { "sprite": "CriticalText_Sprite_ZH", "sheet": "language3Spritesheet", "file": "CriticalText.png", "style": "critical", "width": 124, "height": 52, "lines": [ { "text": "会心！", "size": 40 } ] },
+
+    // ---- 木札の見出し（背景は利用者の PC で復元） ----
+    {
+      "sprite": "ProfileSelectTitle_Sprite_ZH", "sheet": "languageSpritesheet", "file": "ProfileSelectTitle.png", "style": "plate",
+      "width": 430, "height": 87, "offsetY": -2, "lines": [ { "text": "プロフィール選択", "size": 34 } ],
+      "plate": {
+        "reference": "ProfileSelectTitle_Sprite_ZH",
+        "variants": [ "ProfileSelectTitle_Sprite_BR", "ProfileSelectTitle_Sprite_DE", "ProfileSelectTitle_Sprite_FR", "ProfileSelectTitle_Sprite_PO", "ProfileSelectTitle_Sprite_RU", "ProfileSelectTitle_Sprite_SP" ]
+      }
+    },
+    {
+      "sprite": "LineageTitleText_Sprite_ZH", "sheet": "languageSpritesheet", "file": "LineageTitleText.png", "style": "plate",
+      "width": 456, "height": 92, "offsetY": -2, "lines": [ { "text": "後継者を選べ", "size": 36 } ],
+      "plate": {
+        "reference": "LineageTitleText_Sprite_ZH",
+        "variants": [ "LineageTitleText_Sprite_BR", "LineageTitleText_Sprite_DE", "LineageTitleText_Sprite_FR", "LineageTitleText_Sprite_PO", "LineageTitleText_Sprite_RU", "LineageTitleText_Sprite_SP" ]
+      }
+    },
+    {
+      "sprite": "TeleporterTitleText_Sprite_ZH", "sheet": "language2Spritesheet", "file": "TeleporterTitleText.png", "style": "plate",
+      "width": 476, "height": 92, "offsetY": -2, "lines": [ { "text": "転送先を選択", "size": 36 } ],
+      "plate": {
+        "reference": "TeleporterTitleText_Sprite_ZH",
+        "variants": [ "TeleporterTitleText_Sprite_BR", "TeleporterTitleText_Sprite_DE", "TeleporterTitleText_Sprite_FR", "TeleporterTitleText_Sprite_PO", "TeleporterTitleText_Sprite_RU", "TeleporterTitleText_Sprite_SP" ]
+      }
+    },
+    {
+      "sprite": "GamePausedTitleText_Sprite_ZH", "sheet": "language3Spritesheet", "file": "GamePausedTitleText.png", "style": "plate",
+      "width": 342, "height": 88, "offsetY": -2, "lines": [ { "text": "ポーズ中", "size": 36 } ],
+      "plate": {
+        "reference": "GamePausedTitleText_Sprite_ZH",
+        "variants": [
+          "GamePausedTitleText_Sprite_BR", "GamePausedTitleText_Sprite_DE", "GamePausedTitleText_Sprite_FR", "GamePausedTitleText_Sprite_PO", "GamePausedTitleText_Sprite_RU", "GamePausedTitleText_Sprite_SP",
+          "DiaryEntryTitleText_Sprite_ZH", "DiaryEntryTitleText_Sprite_BR", "DiaryEntryTitleText_Sprite_DE", "DiaryEntryTitleText_Sprite_FR", "DiaryEntryTitleText_Sprite_PO", "DiaryEntryTitleText_Sprite_RU", "DiaryEntryTitleText_Sprite_SP"
+        ]
+      }
+    },
+    {
+      "sprite": "DiaryEntryTitleText_Sprite_ZH", "sheet": "language3Spritesheet", "file": "DiaryEntryTitleText.png", "style": "plate",
+      "width": 342, "height": 88, "offsetY": -2, "lines": [ { "text": "日記", "size": 36 } ],
+      "plate": {
+        "reference": "DiaryEntryTitleText_Sprite_ZH",
+        "variants": [
+          "DiaryEntryTitleText_Sprite_BR", "DiaryEntryTitleText_Sprite_DE", "DiaryEntryTitleText_Sprite_FR", "DiaryEntryTitleText_Sprite_PO", "DiaryEntryTitleText_Sprite_RU", "DiaryEntryTitleText_Sprite_SP",
+          "GamePausedTitleText_Sprite_ZH", "GamePausedTitleText_Sprite_BR", "GamePausedTitleText_Sprite_DE", "GamePausedTitleText_Sprite_FR", "GamePausedTitleText_Sprite_PO", "GamePausedTitleText_Sprite_RU", "GamePausedTitleText_Sprite_SP"
+        ]
+      }
+    },
+
+    // ---- 大見出し（元の枠と同じ大きさ） ----
+    { "sprite": "BlueprintFoundText_Sprite_ZH", "sheet": "languageSpritesheet", "file": "BlueprintFoundText.png", "style": "banner-blue", "width": 436, "height": 141, "lines": [ { "text": "設計図入手！", "size": 64 } ] },
+    { "sprite": "ArchitectUnlockedText_Sprite_ZH", "sheet": "languageSpritesheet", "file": "ArchitectUnlockedText.png", "style": "banner-gold", "width": 458, "height": 136, "lines": [ { "text": "建築家 解放！", "size": 64 } ] },
+    { "sprite": "ClassUpgradedText_Sprite_ZH", "sheet": "languageSpritesheet", "file": "ClassUpgradedText.png", "style": "banner-gold", "width": 443, "height": 141, "lines": [ { "text": "クラス強化！", "size": 64 } ] },
+    { "sprite": "ClassUnlockedText_Sprite_ZH", "sheet": "languageSpritesheet", "file": "ClassUnlockedText.png", "style": "banner-gold", "width": 441, "height": 142, "lines": [ { "text": "クラス解放！", "size": 64 } ] },
+    { "sprite": "DeathDefyText_Sprite_ZH", "sheet": "languageSpritesheet", "file": "DeathDefyText.png", "style": "banner-violet", "width": 445, "height": 157, "lines": [ { "text": "死を拒絶！", "size": 68 } ] },
+    { "sprite": "SpellFoundText_Sprite_ZH", "sheet": "language2Spritesheet", "file": "SpellFoundText.png", "style": "banner-purple", "width": 423, "height": 134, "lines": [ { "text": "呪文入手！", "size": 64 } ] },
+    { "sprite": "StatFoundText_Sprite_ZH", "sheet": "language2Spritesheet", "file": "StatFoundText.png", "style": "banner-teal", "width": 421, "height": 137, "lines": [ { "text": "能力アップ！", "size": 64 } ] },
+    { "sprite": "RuneFoundText_Sprite_ZH", "sheet": "language2Spritesheet", "file": "RuneFoundText.png", "style": "banner-red", "width": 438, "height": 142, "lines": [ { "text": "ルーン入手！", "size": 64 } ] },
+    { "sprite": "EnchantressUnlockedText_Sprite_ZH", "sheet": "language2Spritesheet", "file": "EnchantressUnlockedText.png", "style": "banner-gold", "width": 441, "height": 142, "lines": [ { "text": "魔女 解放！", "size": 64 } ] },
+    { "sprite": "ItemFoundText_Sprite_ZH", "sheet": "language2Spritesheet", "file": "ItemFoundText.png", "style": "banner-tan", "width": 438, "height": 143, "lines": [ { "text": "アイテム入手！", "size": 64 } ] },
+    { "sprite": "SmithyUnlockedText_Sprite_ZH", "sheet": "language2Spritesheet", "file": "SmithyUnlockedText.png", "style": "banner-gold", "width": 443, "height": 145, "lines": [ { "text": "鍛冶屋 解放！", "size": 64 } ] }
+  ]
+}

@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    配布物に入れる素材（フォントのアトラス画像・見出し画像）を生成するビルド時専用ツール。
+    利用者の PC では実行しない（配布 ZIP にも含めない）ため、新しい .NET と SkiaSharp を使う。
+  -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net9.0</TargetFramework>
+    <!-- .NET 9 のランタイムがなく、より新しい版（.NET 10 など）だけがある環境でも実行できるようにする -->
+    <RollForward>Major</RollForward>
+    <AssemblyName>RogueLegacyJa.AssetBuilder</AssemblyName>
+    <RootNamespace>RogueLegacyJa.AssetBuilder</RootNamespace>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- 文字の描画と PNG 出力に使う 2D グラフィックスライブラリ (MIT License) -->
+    <PackageReference Include="SkiaSharp" Version="2.88.9" />
+  </ItemGroup>
+
+</Project>

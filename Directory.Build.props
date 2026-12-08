@@ -1,0 +1,27 @@
+<Project>
+  <!-- 全プロジェクト共通のビルド設定。バージョンはここを 1 か所変えれば全体に反映される。 -->
+  <PropertyGroup>
+    <Version>1.0.0</Version>
+    <AssemblyVersion>1.0.0.0</AssemblyVersion>
+    <FileVersion>1.0.0.0</FileVersion>
+    <!-- 画面に出す製品バージョンに Git のコミット ID（+xxxx）を付けない（.NET 8 以降の SDK の既定動作を止める） -->
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <Product>RogueLegacyJa</Product>
+    <Authors>utausnskareshi</Authors>
+    <Description>Rogue Legacy (Epic Games 版) 非公式日本語化パッチ</Description>
+
+    <LangVersion>12.0</LangVersion>
+    <Nullable>enable</Nullable>
+    <Deterministic>true</Deterministic>
+    <!--
+      配布する Release ビルドに、ビルドした PC のフォルダーのパス（PDB の場所・ソースファイルのパス）を埋め込まない。
+      リポジトリのフォルダーを /_/ に置き換える。Debug ビルドはデバッガーがソースを見つけられるよう実際のパスのままにする。
+    -->
+    <PathMap Condition="'$(Configuration)' == 'Release'">$(MSBuildThisFileDirectory)=/_/</PathMap>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <!-- 警告は握りつぶさずビルドエラーとして扱う -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- NuGet の満たせない推移的依存などは情報扱いにしない -->
+    <NoWarn>$(NoWarn)</NoWarn>
+  </PropertyGroup>
+</Project>

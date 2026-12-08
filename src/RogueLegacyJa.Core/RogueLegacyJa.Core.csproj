@@ -1,0 +1,32 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!--
+    パッチ処理の本体（インストール検出・状態判定・バックアップ・各ファイルの生成/修正）。
+    画面を持たないライブラリにして、パッチツール (WinForms) と単体テストの両方から使う。
+  -->
+  <PropertyGroup>
+    <TargetFramework>net48</TargetFramework>
+    <AssemblyName>RogueLegacyJa.Core</AssemblyName>
+    <RootNamespace>RogueLegacyJa.Core</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- ゲームの exe / DLL を構造的に修正するためのライブラリ (MIT License) -->
+    <PackageReference Include="Mono.Cecil" Version="0.11.6" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- PNG の読み込み (GDI+) -->
+    <Reference Include="System.Drawing" />
+    <!-- Epic Games Launcher の JSON 読み込み (JavaScriptSerializer) -->
+    <Reference Include="System.Web.Extensions" />
+    <!-- パッチの状態ファイル (state.json) の読み書き (DataContractJsonSerializer) -->
+    <Reference Include="System.Runtime.Serialization" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="RogueLegacyJa.Tests" />
+  </ItemGroup>
+
+</Project>
